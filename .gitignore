@@ -1,0 +1,13 @@
+# Environnement — ne jamais commiter les vrais identifiants
+.env
+.env.dev
+.env.prod
+
+# Sauvegardes
+backups/
+*.archive
+*.dump
+
+# OS
+.DS_Store
+Thumbs.db
