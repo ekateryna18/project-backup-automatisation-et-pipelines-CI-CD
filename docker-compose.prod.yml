@@ -1,0 +1,19 @@
+# =============================================================================
+# docker-compose.prod.yml — Production overrides
+# Used on top of docker-compose.yml via switch-env.sh
+# =============================================================================
+
+services:
+  mongo:
+    # Only other containers on the same Docker network can reach MongoDB
+    ports: !reset []
+
+    # Restart always in prod (not just unless-stopped)
+    restart: always
+
+    # Tighter resource limits in prod
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+          cpus: "0.5"
